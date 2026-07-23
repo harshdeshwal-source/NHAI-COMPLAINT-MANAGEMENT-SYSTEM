@@ -1,0 +1,208 @@
+﻿@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - NHAI Grievance Portal</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Complaint_management_system.styles.css" asp-append-version="true" />
+
+    <style>
+            :root {
+                --navy-900: #0a1454;
+                --orange: #ff9933;
+                --text-muted: #6b7280;
+            }
+
+            body {
+                font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            }
+
+            .site-navbar {
+                background: #fff;
+                border-bottom: 1px solid #e7e9f2;
+                box-shadow: 0 1px 3px rgba(16, 24, 64, 0.05);
+                padding: 0.75rem 1.5rem;
+            }
+
+            .site-brand {
+                font-weight: 800;
+                font-size: 1.05rem;
+                color: var(--navy-900) !important;
+                display: flex;
+                align-items: center;
+                gap: 0.55rem;
+            }
+
+                .site-brand i {
+                    color: var(--orange);
+                }
+
+            .site-nav-link {
+                color: #374151 !important;
+                font-weight: 500;
+                font-size: 0.92rem;
+                padding: 0.5rem 0.9rem !important;
+                border-radius: 7px;
+                transition: all 0.15s ease;
+            }
+
+                .site-nav-link:hover {
+                    color: var(--navy-900) !important;
+                    background: rgba(10, 20, 84, 0.06);
+                }
+
+            .navbar-divider {
+                width: 1px;
+                height: 22px;
+                background: #e7e9f2;
+                margin: 0 0.5rem;
+            }
+
+            .user-pill {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                font-size: 0.88rem;
+                color: var(--text-muted);
+                padding: 0.5rem 0.6rem;
+            }
+
+            .user-avatar {
+                width: 30px;
+                height: 30px;
+                border-radius: 50%;
+                background: rgba(10, 20, 84, 0.08);
+                color: var(--navy-900);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 0.78rem;
+                font-weight: 700;
+                flex-shrink: 0;
+            }
+
+            .user-name {
+                color: #1a1f36;
+                font-weight: 600;
+            }
+
+            .logout-link {
+                color: #e5484d !important;
+                font-weight: 600;
+                font-size: 0.88rem;
+                padding: 0.5rem 0.8rem !important;
+                border-radius: 7px;
+                transition: background 0.15s ease;
+            }
+
+                .logout-link:hover {
+                    background: rgba(229, 72, 77, 0.08);
+                }
+
+            main {
+                min-height: calc(100vh - 140px);
+            }
+
+            .site-footer {
+                border-top: 1px solid #e7e9f2;
+                padding: 1.25rem 0;
+                text-align: center;
+                color: var(--text-muted);
+                font-size: 0.82rem;
+                background: #fff;
+            }
+
+                .site-footer a {
+                    color: var(--navy-900);
+                    text-decoration: none;
+                    font-weight: 600;
+                }
+
+                    .site-footer a:hover {
+                        text-decoration: underline;
+                    }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-light site-navbar">
+            <div class="container-fluid">
+                <a class="navbar-brand site-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <i class="fa-solid fa-road"></i> Complaint Management System
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link site-nav-link" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link site-nav-link" asp-controller="Home" asp-action="MyComplaints">My Complaints</a>
+                        </li>
+                    </ul>
+
+                    <ul class="navbar-nav align-items-sm-center">
+                        @if (HttpContextAccessor.HttpContext.Session.GetString("User") != null)
+                        {
+                            <li class="nav-item">
+                                <span class="user-pill">
+                                    <span class="user-avatar">@HttpContextAccessor.HttpContext.Session.GetString("User")?.Substring(0, 1).ToUpper()</span>
+                                    <span>User: <span class="user-name">@HttpContextAccessor.HttpContext.Session.GetString("User")</span></span>
+                                </span>
+                            </li>
+                            <li class="nav-item d-none d-sm-flex align-items-center">
+                                <div class="navbar-divider"></div>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link logout-link" asp-controller="Home" asp-action="Logout">
+                                    <i class="fa-solid fa-right-from-bracket me-1"></i>Logout
+                                </a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link site-nav-link" asp-controller="Home" asp-action="Login">Login</a>
+                            </li>
+                        }
+                        <li class="nav-item d-none d-sm-flex align-items-center">
+                            <div class="navbar-divider"></div>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link site-nav-link" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container">
+            &copy; @DateTime.Now.Year - NHAI Grievance Portal &middot;
+            <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

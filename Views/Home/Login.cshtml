@@ -1,0 +1,486 @@
+﻿@{
+    ViewData["Title"] = "Login";
+    Layout = null; /* This line guarantees the master template won't interfere */
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Highway Grievance Portal</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <style>
+            :root {
+                --navy-950: #071630;
+                --navy-900: #0b2545;
+                --navy-700: #17417a;
+                --saffron-500: #ff9933;
+                --saffron-600: #e8811a;
+                --ink-900: #12203a;
+                --ink-500: #5b6b85;
+                --line-200: #e4e8f0;
+                --bg-page: #f5f7fa;
+                --white: #ffffff;
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            html, body {
+                height: 100%;
+            }
+
+            body {
+                margin: 0;
+                font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+                background: var(--bg-page);
+                color: var(--ink-900);
+            }
+
+            .auth-page {
+                min-height: 100vh;
+                display: grid;
+                grid-template-columns: 1.05fr 1fr;
+            }
+
+            /* ---------------- Left visual panel ---------------- */
+
+            .auth-visual {
+                position: relative;
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                padding: 56px 56px 40px;
+                background: radial-gradient(120% 140% at 100% 0%, var(--navy-700) 0%, transparent 55%), linear-gradient(160deg, var(--navy-900) 0%, var(--navy-950) 100%);
+                color: var(--white);
+            }
+
+            .brand-row {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                position: relative;
+                z-index: 2;
+            }
+
+            .brand-shield {
+                width: 44px;
+                height: 44px;
+                flex-shrink: 0;
+            }
+
+            .brand-name {
+                font-size: 13.5px;
+                font-weight: 700;
+                letter-spacing: 0.06em;
+                text-transform: uppercase;
+                color: rgba(255, 255, 255, 0.92);
+                line-height: 1.3;
+            }
+
+                .brand-name span {
+                    display: block;
+                    font-size: 11px;
+                    font-weight: 500;
+                    letter-spacing: 0.04em;
+                    color: rgba(255, 255, 255, 0.55);
+                    text-transform: none;
+                    margin-top: 2px;
+                }
+
+            .auth-visual-copy {
+                position: relative;
+                z-index: 2;
+                max-width: 420px;
+                margin-top: 32px;
+            }
+
+                .auth-visual-copy h1 {
+                    font-size: 34px;
+                    line-height: 1.2;
+                    font-weight: 800;
+                    letter-spacing: -0.01em;
+                    margin: 0 0 14px;
+                }
+
+                .auth-visual-copy p {
+                    font-size: 15px;
+                    line-height: 1.6;
+                    color: rgba(255, 255, 255, 0.62);
+                    margin: 0;
+                }
+
+            .portal-badges {
+                position: relative;
+                z-index: 2;
+                display: flex;
+                gap: 10px;
+                margin-top: 28px;
+                flex-wrap: wrap;
+            }
+
+            .portal-badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                padding: 7px 13px;
+                border-radius: 100px;
+                font-size: 12.5px;
+                font-weight: 600;
+                color: rgba(255, 255, 255, 0.85);
+                background: rgba(255, 255, 255, 0.07);
+                border: 1px solid rgba(255, 255, 255, 0.14);
+            }
+
+                .portal-badge .dot {
+                    width: 6px;
+                    height: 6px;
+                    border-radius: 50%;
+                    background: var(--saffron-500);
+                }
+
+            .highway-illustration {
+                position: absolute;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                width: 100%;
+                height: 46%;
+                z-index: 1;
+            }
+
+            .auth-visual-footer {
+                position: relative;
+                z-index: 2;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                font-size: 12px;
+                color: rgba(255, 255, 255, 0.45);
+            }
+
+            .tricolor-bar {
+                width: 26px;
+                height: 4px;
+                border-radius: 2px;
+                background: linear-gradient(90deg, #ff9933 0%, #ff9933 33%, #ffffff 33%, #ffffff 66%, #128a3e 66%, #128a3e 100%);
+                flex-shrink: 0;
+            }
+
+            /* ---------------- Right form panel ---------------- */
+
+            .auth-form-panel {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 40px;
+                background: var(--white);
+            }
+
+            .auth-form-card {
+                width: 100%;
+                max-width: 380px;
+            }
+
+                .auth-form-card h2 {
+                    font-size: 25px;
+                    font-weight: 800;
+                    color: var(--ink-900);
+                    margin: 0 0 6px;
+                    letter-spacing: -0.01em;
+                }
+
+                .auth-form-card .subtitle {
+                    font-size: 14px;
+                    color: var(--ink-500);
+                    margin: 0 0 30px;
+                }
+
+            .field-group {
+                margin-bottom: 18px;
+            }
+
+                .field-group label {
+                    display: block;
+                    font-size: 13px;
+                    font-weight: 600;
+                    color: var(--ink-900);
+                    margin-bottom: 7px;
+                }
+
+            .input-wrap {
+                position: relative;
+            }
+
+                .input-wrap .field-icon {
+                    position: absolute;
+                    left: 14px;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    width: 17px;
+                    height: 17px;
+                    color: var(--ink-500);
+                    pointer-events: none;
+                }
+
+                .input-wrap input {
+                    width: 100%;
+                    padding: 12px 14px 12px 40px;
+                    font-size: 14.5px;
+                    font-family: inherit;
+                    color: var(--ink-900);
+                    background: #f8fafc;
+                    border: 1.5px solid var(--line-200);
+                    border-radius: 8px;
+                    outline: none;
+                    transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+                }
+
+                    .input-wrap input::placeholder {
+                        color: #a3adbf;
+                    }
+
+                    .input-wrap input:focus {
+                        border-color: var(--navy-900);
+                        background: var(--white);
+                        box-shadow: 0 0 0 3px rgba(11, 37, 69, 0.08);
+                    }
+
+            .field-row-between {
+                display: flex;
+                align-items: center;
+                justify-content: flex-end;
+                margin: -8px 0 22px;
+            }
+
+                .field-row-between a {
+                    font-size: 12.5px;
+                    font-weight: 600;
+                    color: var(--navy-900);
+                    text-decoration: none;
+                }
+
+                    .field-row-between a:hover {
+                        text-decoration: underline;
+                    }
+
+            .btn-signin {
+                width: 100%;
+                padding: 13px;
+                font-size: 15px;
+                font-weight: 700;
+                color: var(--navy-950);
+                background: var(--saffron-500);
+                border: none;
+                border-radius: 8px;
+                cursor: pointer;
+                transition: background-color 0.15s ease, transform 0.05s ease;
+            }
+
+                .btn-signin:hover {
+                    background: var(--saffron-600);
+                }
+
+                .btn-signin:active {
+                    transform: translateY(1px);
+                }
+
+            .auth-divider {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                margin: 26px 0 22px;
+                color: #a3adbf;
+                font-size: 12px;
+            }
+
+                .auth-divider::before,
+                .auth-divider::after {
+                    content: "";
+                    flex: 1;
+                    height: 1px;
+                    background: var(--line-200);
+                }
+
+            .auth-new-user {
+                text-align: center;
+                font-size: 13.5px;
+                color: var(--ink-500);
+            }
+
+                .auth-new-user a {
+                    color: var(--navy-900);
+                    font-weight: 700;
+                    text-decoration: none;
+                }
+
+                    .auth-new-user a:hover {
+                        text-decoration: underline;
+                    }
+
+            .alert-error {
+                display: flex;
+                align-items: flex-start;
+                gap: 8px;
+                padding: 11px 13px;
+                margin-bottom: 20px;
+                font-size: 13px;
+                color: #9f1c1c;
+                background: #fdecec;
+                border: 1px solid #f6c6c6;
+                border-radius: 8px;
+            }
+
+                .alert-error svg {
+                    width: 16px;
+                    height: 16px;
+                    flex-shrink: 0;
+                    margin-top: 1px;
+                }
+
+            /* ---------------- Responsive ---------------- */
+            /* NOTE: @@media is escaped with double @@ because this CSS lives inside a .cshtml file */
+            @@media (max-width: 900px) {
+                .auth-page {
+                    grid-template-columns: 1fr;
+                }
+
+                .auth-visual {
+                    min-height: 260px;
+                    padding: 32px 28px;
+                }
+
+                .auth-visual-copy h1 {
+                    font-size: 26px;
+                }
+
+                .highway-illustration {
+                    height: 55%;
+                }
+
+                .auth-form-panel {
+                    padding: 32px 24px 48px;
+                }
+            }
+
+            @@media (max-width: 480px) {
+                .portal-badges {
+                    display: none;
+                }
+            }
+    </style>
+</head>
+<body>
+    <div class="auth-page">
+
+        <!-- Left: brand / visual panel -->
+        <div class="auth-visual">
+            <div class="brand-row">
+                <svg class="brand-shield" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M22 2L40 9V21C40 31.5 32.5 39.5 22 42C11.5 39.5 4 31.5 4 21V9L22 2Z" fill="#FF9933" fill-opacity="0.12" stroke="#FF9933" stroke-width="1.6" />
+                    <path d="M22 8L34 12.5V21C34 28.5 28.8 34.3 22 36.3C15.2 34.3 10 28.5 10 21V12.5L22 8Z" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.5" />
+                    <text x="22" y="25" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#FFFFFF">NH</text>
+                </svg>
+                <div class="brand-name">
+                    Grievance Portal
+                    <span>National Highways Authority of India</span>
+                </div>
+            </div>
+
+            <div class="auth-visual-copy">
+                <h1>Keep India's highways moving.</h1>
+                <p>Report, track, and resolve highway issues across the network &mdash; one connected portal for citizens, field officers, and administrators.</p>
+            </div>
+
+            <div class="portal-badges">
+                <span class="portal-badge"><span class="dot"></span>Citizen</span>
+                <span class="portal-badge"><span class="dot"></span>Field Officer</span>
+                <span class="portal-badge"><span class="dot"></span>Admin</span>
+            </div>
+
+            <!-- Signature element: receding highway with dashed lane markings -->
+            <svg class="highway-illustration" viewBox="0 0 600 260" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="roadFade" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#0F2A52" stop-opacity="0" />
+                        <stop offset="100%" stop-color="#0F2A52" stop-opacity="0.9" />
+                    </linearGradient>
+                </defs>
+                <rect x="0" y="0" width="600" height="260" fill="url(#roadFade)" />
+                <polygon points="255,0 345,0 520,260 80,260" fill="#0E2648" />
+                <polygon points="255,0 345,0 520,260 80,260" fill="#0B2545" fill-opacity="0.4" />
+                <line x1="255" y1="0" x2="80" y2="260" stroke="#3A5A8C" stroke-width="2" />
+                <line x1="345" y1="0" x2="520" y2="260" stroke="#3A5A8C" stroke-width="2" />
+                <line x1="300" y1="20" x2="300" y2="48" stroke="#FF9933" stroke-width="3" />
+                <line x1="299" y1="62" x2="298" y2="96" stroke="#FF9933" stroke-width="3.4" />
+                <line x1="297" y1="114" x2="296" y2="154" stroke="#FF9933" stroke-width="4" />
+                <line x1="295" y1="176" x2="293" y2="222" stroke="#FF9933" stroke-width="4.6" />
+                <line x1="291" y1="248" x2="289" y2="260" stroke="#FF9933" stroke-width="5" />
+            </svg>
+
+            <div class="auth-visual-footer">
+                <span class="tricolor-bar"></span>
+                Ministry of Road Transport &amp; Highways
+            </div>
+        </div>
+
+        <!-- Right: login form panel -->
+        <div class="auth-form-panel">
+            <div class="auth-form-card">
+                <h2>Welcome back</h2>
+                <p class="subtitle">Sign in to continue to the Grievance Portal.</p>
+
+                @if (ViewBag.ErrorMessage != null)
+                {
+                    <div class="alert-error" role="alert">
+                        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10A8 8 0 11 2 10a8 8 0 0116 0zm-7-4a1 1 0 10-2 0v4a1 1 0 002 0V6zm-1 8a1.25 1.25 0 100-2.5 1.25 1.25 0 000 2.5z" clip-rule="evenodd" /></svg>
+                        <span>@ViewBag.ErrorMessage</span>
+                    </div>
+                }
+
+                <form method="post" action="/Home/Login">
+                    <div class="field-group">
+                        <label for="username">Username</label>
+                        <div class="input-wrap">
+                            <svg class="field-icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M10 10a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM3.5 17c.6-3.2 3.4-5 6.5-5s5.9 1.8 6.5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                            <input id="username" type="text" name="username" placeholder="Enter your username" autocomplete="username" />
+                        </div>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="password">Password</label>
+                        <div class="input-wrap">
+                            <svg class="field-icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="4" y="8.5" width="12" height="8" rx="1.6" stroke="currentColor" stroke-width="1.5" />
+                                <path d="M6.5 8.5V6a3.5 3.5 0 017 0v2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                            </svg>
+                            <input id="password" type="password" name="password" placeholder="Enter your password" autocomplete="current-password" />
+                        </div>
+                    </div>
+
+                    <div class="field-row-between">
+                        <a href="/Home/ForgotPassword"></a>
+                    </div>
+
+                    <button type="submit" class="btn-signin">Sign in</button>
+                </form>
+
+                <div class="auth-divider">New here</div>
+
+                <p class="auth-new-user">
+                    Don't have an account? <a href="/Home/Register">Create one now</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

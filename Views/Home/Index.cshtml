@@ -1,0 +1,397 @@
+﻿@{
+    ViewData["Title"] = "Submit Complaint";
+}
+
+<style>
+    :root {
+        --navy-950: #071630;
+        --navy-900: #0b2545;
+        --navy-700: #17417a;
+        --saffron-500: #ff9933;
+        --saffron-600: #e8811a;
+        --green-700: #128a3e;
+        --green-800: #0e6f31;
+        --ink-900: #12203a;
+        --ink-500: #5b6b85;
+        --line-200: #e4e8f0;
+        --bg-page: #f5f7fa;
+    }
+
+    .grv-page {
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: var(--bg-page);
+        padding-bottom: 60px;
+    }
+
+    /* ---------------- Hero banner ---------------- */
+
+    .grv-hero {
+        position: relative;
+        text-align: center;
+        padding: 34px 20px 30px;
+        background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 55%, var(--navy-700) 100%);
+        color: #ffffff;
+        overflow: hidden;
+    }
+
+        .grv-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(60% 120% at 85% -10%, rgba(255, 153, 51, 0.28) 0%, transparent 60%);
+        }
+
+    .grv-hero-inner {
+        position: relative;
+        z-index: 2;
+    }
+
+    .grv-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.6);
+        margin-bottom: 10px;
+    }
+
+    .grv-hero h2 {
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        margin: 0 0 6px;
+    }
+
+    .grv-hero p {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.65);
+        margin: 0;
+    }
+
+    .grv-tricolor {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #ff9933 0%, #ff9933 33%, #ffffff 33%, #ffffff 66%, #128a3e 66%, #128a3e 100%);
+    }
+
+    /* ---------------- Form card ---------------- */
+
+    .grv-container {
+        max-width: 760px;
+        margin: -20px auto 0;
+        padding: 0 20px;
+        position: relative;
+        z-index: 3;
+    }
+
+    .grv-card {
+        background: #ffffff;
+        border-radius: 14px;
+        border: 1px solid var(--line-200);
+        box-shadow: 0 12px 30px rgba(11, 37, 69, 0.08);
+        padding: 34px 36px 30px;
+    }
+
+        .grv-card h4 {
+            text-align: center;
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--ink-900);
+            margin: 0 0 26px;
+            letter-spacing: -0.01em;
+        }
+
+    .grv-grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 18px;
+    }
+
+    .field-group {
+        margin-bottom: 18px;
+    }
+
+        .field-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--ink-900);
+            margin-bottom: 7px;
+        }
+
+    .input-wrap {
+        position: relative;
+    }
+
+        .input-wrap .field-icon {
+            position: absolute;
+            left: 14px;
+            top: 15px;
+            width: 17px;
+            height: 17px;
+            color: var(--ink-500);
+            pointer-events: none;
+        }
+
+        .input-wrap input[type="text"],
+        .input-wrap textarea {
+            width: 100%;
+            padding: 12px 14px 12px 40px;
+            font-size: 14.5px;
+            font-family: inherit;
+            color: var(--ink-900);
+            background: #f8fafc;
+            border: 1.5px solid var(--line-200);
+            border-radius: 8px;
+            outline: none;
+            transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .input-wrap textarea {
+            resize: vertical;
+            min-height: 110px;
+            padding-top: 12px;
+        }
+
+            .input-wrap input[type="text"]::placeholder,
+            .input-wrap textarea::placeholder {
+                color: #a3adbf;
+            }
+
+            .input-wrap input[type="text"]:focus,
+            .input-wrap textarea:focus {
+                border-color: var(--navy-900);
+                background: #ffffff;
+                box-shadow: 0 0 0 3px rgba(11, 37, 69, 0.08);
+            }
+
+    /* Custom select */
+    .select-wrap {
+        position: relative;
+    }
+
+        .select-wrap select {
+            width: 100%;
+            appearance: none;
+            -webkit-appearance: none;
+            padding: 12px 40px 12px 14px;
+            font-size: 14.5px;
+            font-family: inherit;
+            color: var(--ink-900);
+            background: #f8fafc;
+            border: 1.5px solid var(--line-200);
+            border-radius: 8px;
+            outline: none;
+            cursor: pointer;
+            transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+            .select-wrap select:focus {
+                border-color: var(--navy-900);
+                background: #ffffff;
+                box-shadow: 0 0 0 3px rgba(11, 37, 69, 0.08);
+            }
+
+        .select-wrap .chevron {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            color: var(--ink-500);
+            pointer-events: none;
+        }
+
+    /* File input */
+    .file-drop {
+        display: flex;
+        align-items: center;
+        border: 1.5px dashed var(--line-200);
+        border-radius: 8px;
+        background: #f8fafc;
+        padding: 6px;
+        gap: 10px;
+        transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+        .file-drop:focus-within {
+            border-color: var(--navy-900);
+            background: #ffffff;
+        }
+
+        .file-drop svg {
+            width: 18px;
+            height: 18px;
+            color: var(--ink-500);
+            margin-left: 8px;
+            flex-shrink: 0;
+        }
+
+        .file-drop input[type="file"] {
+            border: none;
+            background: transparent;
+            font-size: 13.5px;
+            color: var(--ink-500);
+            width: 100%;
+        }
+
+            .file-drop input[type="file"]::file-selector-button {
+                padding: 8px 16px;
+                margin-right: 12px;
+                font-size: 13px;
+                font-weight: 600;
+                color: #ffffff;
+                background: var(--navy-900);
+                border: none;
+                border-radius: 6px;
+                cursor: pointer;
+                transition: background-color 0.15s ease;
+            }
+
+                .file-drop input[type="file"]::file-selector-button:hover {
+                    background: var(--navy-700);
+                }
+
+    .field-hint {
+        font-size: 12px;
+        color: var(--ink-500);
+        margin-top: 6px;
+    }
+
+    .btn-submit {
+        width: 100%;
+        padding: 14px;
+        margin-top: 8px;
+        font-size: 15px;
+        font-weight: 700;
+        color: #ffffff;
+        background: var(--green-700);
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background-color 0.15s ease, transform 0.05s ease;
+    }
+
+        .btn-submit:hover {
+            background: var(--green-800);
+        }
+
+        .btn-submit:active {
+            transform: translateY(1px);
+        }
+
+    /* NOTE: @@media is escaped with double @@ because this style block lives inside a .cshtml file */
+    @@media (max-width: 640px) {
+        .grv-grid-2 {
+            grid-template-columns: 1fr;
+        }
+
+        .grv-card {
+            padding: 26px 20px 24px;
+        }
+
+        .grv-container {
+            padding: 0 14px;
+        }
+    }
+</style>
+
+<div class="grv-page">
+
+    <!-- Header -->
+    <div class="grv-hero">
+        <div class="grv-hero-inner">
+            <span class="grv-eyebrow">Ministry of Road Transport &amp; Highways</span>
+            <h2>National Highways Authority of India</h2>
+            <p>Public Grievance Redressal Portal</p>
+        </div>
+        <span class="grv-tricolor"></span>
+    </div>
+
+    <!-- Main Content -->
+    <div class="grv-container">
+        <div class="grv-card">
+            <h4>Register a New Complaint</h4>
+
+            <form method="post" action="/Home/Submit" enctype="multipart/form-data">
+                <div class="grv-grid-2">
+                    <div class="field-group">
+                        <label>Highway Number</label>
+                        <div class="select-wrap">
+                            <select class="form-select" name="HighwayNo" required>
+                                <option value="">Select Highway...</option>
+                                <option value="NH-44">NH-44 (Srinagar to Kanyakumari)</option>
+                                <option value="NH-48">NH-48 (Delhi to Chennai)</option>
+                                <option value="NH-9">NH-9 (Punjab to Uttarakhand)</option>
+                            </select>
+                            <svg class="chevron" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label>Complaint Category</label>
+                        <div class="select-wrap">
+                            <select class="form-select" name="Category" required>
+                                <option value="">Select Category...</option>
+                                <option value="Pothole">Pothole / Road Damage</option>
+                                <option value="Toll">Toll Plaza Issue</option>
+                                <option value="Signage">Missing Signage</option>
+                                <option value="Accident">Accident Black Spot</option>
+                            </select>
+                            <svg class="chevron" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label>Exact Location (KM Marker / Landmark)</label>
+                    <div class="input-wrap">
+                        <svg class="field-icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M10 18s6-5.5 6-10a6 6 0 10-12 0c0 4.5 6 10 6 10z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                            <circle cx="10" cy="8" r="2" stroke="currentColor" stroke-width="1.5" />
+                        </svg>
+                        <input type="text" class="form-control" name="Location" placeholder="e.g., Near KM 42 marker, Jaipur highway" required>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label>Description of Issue</label>
+                    <div class="input-wrap">
+                        <svg class="field-icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M5 3.5h7l3 3V16a1 1 0 01-1 1H5a1 1 0 01-1-1V4.5a1 1 0 011-1z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                            <path d="M7 9h6M7 12h6M7 6h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                        </svg>
+                        <textarea class="form-control" name="Description" rows="4" placeholder="Provide details about the issue..." required></textarea>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label>Upload Photo (Optional)</label>
+                    <div class="file-drop">
+                        <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="2.5" y="5" width="15" height="11" rx="1.6" stroke="currentColor" stroke-width="1.5" />
+                            <path d="M6 5l1.3-2h5.4L14 5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                            <circle cx="10" cy="10.5" r="3" stroke="currentColor" stroke-width="1.5" />
+                        </svg>
+                        <input class="form-control" type="file" name="imageFile" accept="image/*">
+                    </div>
+                    <p class="field-hint">JPG or PNG, up to 5MB. Helps field officers assess the issue faster.</p>
+                </div>
+
+                <div class="d-grid gap-2 mt-3">
+                    <button type="submit" class="btn-submit">Submit Grievance</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,290 @@
+﻿<style>
+    .mc-wrap {
+        max-width: 1100px;
+        margin: 2.5rem auto 3rem;
+        padding: 0 1rem;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .mc-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1.25rem;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+
+    .mc-title {
+        font-weight: 800;
+        font-size: 1.4rem;
+        color: #0a1454;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+    }
+
+        .mc-title i {
+            color: #ff9933;
+            font-size: 1.2rem;
+        }
+
+    .mc-subtitle {
+        color: #6b7280;
+        font-size: 0.88rem;
+        margin: 0.15rem 0 0;
+    }
+
+    .mc-count-badge {
+        background: rgba(10, 20, 84, 0.06);
+        color: #0a1454;
+        font-weight: 700;
+        font-size: 0.82rem;
+        padding: 0.45rem 0.95rem;
+        border-radius: 999px;
+        border: 1px solid rgba(10, 20, 84, 0.12);
+    }
+
+    .mc-panel {
+        background: #fff;
+        border: 1px solid #e7e9f2;
+        border-radius: 14px;
+        box-shadow: 0 1px 3px rgba(16, 24, 64, 0.06);
+        overflow: hidden;
+    }
+
+    /* ---- Empty state (no complaints for this user) ---- */
+    .mc-empty {
+        text-align: center;
+        padding: 3.5rem 1.5rem;
+    }
+
+    .mc-empty-icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: rgba(255, 153, 51, 0.12);
+        color: #ff9933;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.6rem;
+        margin: 0 auto 1rem;
+    }
+
+    .mc-empty h5 {
+        font-weight: 700;
+        color: #1a1f36;
+        margin-bottom: 0.4rem;
+    }
+
+    .mc-empty p {
+        color: #6b7280;
+        font-size: 0.9rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .mc-empty .btn-new {
+        background: #ff9933;
+        color: #1a1f36;
+        font-weight: 700;
+        font-size: 0.88rem;
+        padding: 0.55rem 1.4rem;
+        border-radius: 8px;
+        border: none;
+        text-decoration: none;
+        display: inline-block;
+        transition: background 0.15s ease;
+    }
+
+        .mc-empty .btn-new:hover {
+            background: #f57c00;
+            color: #1a1f36;
+        }
+
+    /* ---- Table ---- */
+    .mc-table {
+        width: 100%;
+        margin: 0;
+        border-collapse: collapse;
+    }
+
+        .mc-table thead th {
+            background: #f3f5fa;
+            border: none;
+            color: #6b7280;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            font-weight: 700;
+            padding: 0.9rem 1.1rem;
+            text-align: left;
+        }
+
+        .mc-table tbody td {
+            padding: 1rem 1.1rem;
+            vertical-align: middle;
+            font-size: 0.9rem;
+            color: #1a1f36;
+            border-bottom: 1px solid #eef0f7;
+        }
+
+        .mc-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .mc-table tbody tr:hover {
+            background: #f8f9ff;
+        }
+
+    .mc-tracking {
+        font-weight: 700;
+        color: #0a1454;
+        font-size: 0.85rem;
+    }
+
+    .mc-category {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+        .mc-category i {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: rgba(10, 20, 84, 0.06);
+            color: #0a1454;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.82rem;
+            flex-shrink: 0;
+        }
+
+    .mc-date {
+        color: #6b7280;
+        font-size: 0.85rem;
+        white-space: nowrap;
+    }
+
+    .mc-status {
+        font-weight: 600;
+        font-size: 0.75rem;
+        padding: 0.35rem 0.75rem;
+        border-radius: 999px;
+        display: inline-block;
+        white-space: nowrap;
+    }
+
+        .mc-status.resolved {
+            background: rgba(27, 163, 108, 0.12);
+            color: #1ba36c;
+        }
+
+        .mc-status.progress {
+            background: rgba(245, 166, 35, 0.15);
+            color: #b8790f;
+        }
+
+        .mc-status.pending {
+            background: rgba(229, 72, 77, 0.12);
+            color: #e5484d;
+        }
+
+    @@media (max-width: 640px) {
+        .mc-table thead {
+            display: none;
+        }
+
+        .mc-table, .mc-table tbody, .mc-table tr, .mc-table td {
+            display: block;
+            width: 100%;
+        }
+
+            .mc-table tr {
+                padding: 0.9rem 1rem;
+                border-bottom: 1px solid #eef0f7;
+            }
+
+            .mc-table td {
+                border: none;
+                padding: 0.3rem 0;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+                .mc-table td::before {
+                    content: attr(data-label);
+                    font-weight: 700;
+                    font-size: 0.72rem;
+                    text-transform: uppercase;
+                    color: #6b7280;
+                    letter-spacing: 0.4px;
+                }
+    }
+</style>
+
+<div class="mc-wrap">
+    <div class="mc-header">
+        <div>
+            <h3 class="mc-title"><i class="fa-solid fa-clock-rotate-left"></i> My Complaints History</h3>
+            <p class="mc-subtitle">Track the status of every complaint you've submitted.</p>
+        </div>
+        @if (Model.Count > 0)
+        {
+            <span class="mc-count-badge">@Model.Count total</span>
+        }
+    </div>
+
+    <div class="mc-panel">
+        @if (Model.Count == 0)
+        {
+            <div class="mc-empty">
+                <div class="mc-empty-icon"><i class="fa-solid fa-inbox"></i></div>
+                <h5>No complaints yet</h5>
+                <p>You haven't submitted any complaints. Once you do, they'll show up here with live status updates.</p>
+                <a href="/Home/Index" class="btn-new">Submit a Complaint</a>
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="mc-table">
+                    <thead>
+                        <tr>
+                            <th>Tracking No</th>
+                            <th>Category</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td data-label="Tracking No"><span class="mc-tracking">@item.TrackingNo</span></td>
+                                <td data-label="Category">
+                                    <span class="mc-category">
+                                        <i class="fa-solid fa-file-lines"></i> @item.Category
+                                    </span>
+                                </td>
+                                <td data-label="Status">
+                                    @{
+                                        var statusClass = item.Status == "Resolved" ? "resolved"
+                                                         : item.Status == "In Progress" ? "progress"
+                                                         : "pending";
+                                    }
+                                    <span class="mc-status @statusClass">@item.Status</span>
+                                </td>
+                                <td data-label="Date"><span class="mc-date">@item.SubmittedAt.ToShortDateString()</span></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>

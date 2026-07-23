@@ -1,0 +1,341 @@
+﻿@model Complaint_management_system.Models.Complaint
+
+<style>
+    .cd-wrap {
+        max-width: 780px;
+        margin: 2.5rem auto 3rem;
+        padding: 0 1rem;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .cd-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        color: #6b7280;
+        font-weight: 600;
+        font-size: 0.88rem;
+        text-decoration: none;
+        margin-bottom: 1.1rem;
+        transition: color 0.15s ease;
+    }
+
+        .cd-back:hover {
+            color: #0a1454;
+        }
+
+    .cd-panel {
+        background: #fff;
+        border: 1px solid #e7e9f2;
+        border-radius: 14px;
+        box-shadow: 0 1px 3px rgba(16, 24, 64, 0.06);
+        overflow: hidden;
+    }
+
+    .cd-header {
+        background: linear-gradient(120deg, #0a1454 0%, #12227e 100%);
+        border-bottom: 3px solid #ff9933;
+        padding: 1.5rem 1.75rem;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+
+    .cd-tracking-label {
+        color: #b9c2ea;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: 700;
+        margin: 0 0 0.25rem;
+    }
+
+    .cd-tracking-no {
+        color: #fff;
+        font-size: 1.35rem;
+        font-weight: 800;
+        margin: 0;
+    }
+
+    .cd-status-pill {
+        font-weight: 700;
+        font-size: 0.78rem;
+        padding: 0.4rem 0.9rem;
+        border-radius: 999px;
+        white-space: nowrap;
+    }
+
+        .cd-status-pill.resolved {
+            background: rgba(27, 163, 108, 0.18);
+            color: #4ee6a6;
+        }
+
+        .cd-status-pill.progress {
+            background: rgba(245, 166, 35, 0.2);
+            color: #ffc466;
+        }
+
+        .cd-status-pill.pending {
+            background: rgba(229, 72, 77, 0.2);
+            color: #ff9d9f;
+        }
+
+    .cd-body {
+        padding: 1.75rem;
+    }
+
+    .cd-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.1rem 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .cd-field-label {
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #6b7280;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        margin-bottom: 0.3rem;
+    }
+
+        .cd-field-label i {
+            color: #ff9933;
+            width: 14px;
+            text-align: center;
+        }
+
+    .cd-field-value {
+        font-size: 0.95rem;
+        color: #1a1f36;
+        font-weight: 600;
+    }
+
+    .cd-description-box {
+        background: #f8f9ff;
+        border: 1px solid #e7e9f2;
+        border-radius: 10px;
+        padding: 1rem 1.15rem;
+        margin-bottom: 1.5rem;
+    }
+
+        .cd-description-box p {
+            margin: 0;
+            color: #374151;
+            font-size: 0.92rem;
+            line-height: 1.6;
+        }
+
+    .cd-divider {
+        border: none;
+        border-top: 1px solid #eef0f7;
+        margin: 1.5rem 0;
+    }
+
+    .cd-meta-row {
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+        margin-bottom: 1rem;
+    }
+
+    .cd-meta-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: rgba(10, 20, 84, 0.06);
+        color: #0a1454;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        flex-shrink: 0;
+    }
+
+    .cd-remarks-box {
+        background: rgba(27, 163, 108, 0.06);
+        border: 1px solid rgba(27, 163, 108, 0.25);
+        border-radius: 10px;
+        padding: 1rem 1.15rem;
+        margin-bottom: 1.5rem;
+    }
+
+        .cd-remarks-box .cd-field-label {
+            color: #128a3e;
+            margin-bottom: 0.5rem;
+        }
+
+            .cd-remarks-box .cd-field-label i {
+                color: #1ba36c;
+            }
+
+        .cd-remarks-box p {
+            margin: 0;
+            color: #0e5c33;
+            font-size: 0.92rem;
+            line-height: 1.6;
+        }
+
+    .cd-image-box {
+        margin-bottom: 1.5rem;
+    }
+
+    .cd-image-frame {
+        display: block;
+        border: 1px solid #e7e9f2;
+        border-radius: 10px;
+        overflow: hidden;
+        background: #f8f9ff;
+        max-width: 340px;
+        cursor: zoom-in;
+        transition: box-shadow 0.15s ease, transform 0.15s ease;
+    }
+
+        .cd-image-frame:hover {
+            box-shadow: 0 8px 20px rgba(16, 24, 64, 0.12);
+            transform: translateY(-2px);
+        }
+
+        .cd-image-frame img {
+            display: block;
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+    .cd-no-image {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        background: #f8f9ff;
+        border: 1px dashed #dfe3f0;
+        border-radius: 10px;
+        padding: 1rem 1.15rem;
+        max-width: 340px;
+        color: #9aa3b8;
+        font-size: 0.85rem;
+    }
+
+        .cd-no-image i {
+            font-size: 1.1rem;
+        }
+
+    .cd-actions {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 0.5rem;
+    }
+
+    .btn-back-list {
+        background: #0a1454;
+        color: #fff;
+        font-weight: 600;
+        font-size: 0.88rem;
+        padding: 0.6rem 1.4rem;
+        border-radius: 8px;
+        border: none;
+        text-decoration: none;
+        transition: background 0.15s ease;
+    }
+
+        .btn-back-list:hover {
+            background: #12227e;
+            color: #fff;
+        }
+
+    @@media (max-width: 576px) {
+        .cd-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="cd-wrap">
+    <a href="/Home/Admin" class="cd-back"><i class="fa-solid fa-arrow-left"></i> Back to all complaints</a>
+
+    <div class="cd-panel">
+        @{
+            var statusClass = Model.Status == "Resolved" ? "resolved"
+                             : Model.Status == "In Progress" ? "progress"
+                             : "pending";
+        }
+        <div class="cd-header">
+            <div>
+                <p class="cd-tracking-label">Complaint Details</p>
+                <p class="cd-tracking-no">@Model.TrackingNo</p>
+            </div>
+            <span class="cd-status-pill @statusClass">@Model.Status</span>
+        </div>
+
+        <div class="cd-body">
+            <div class="cd-grid">
+                <div>
+                    <div class="cd-field-label"><i class="fa-solid fa-road"></i> Highway</div>
+                    <div class="cd-field-value">@Model.HighwayNo</div>
+                </div>
+                <div>
+                    <div class="cd-field-label"><i class="fa-solid fa-tag"></i> Category</div>
+                    <div class="cd-field-value">@Model.Category</div>
+                </div>
+                <div>
+                    <div class="cd-field-label"><i class="fa-solid fa-location-dot"></i> Location</div>
+                    <div class="cd-field-value">@Model.Location</div>
+                </div>
+                <div>
+                    <div class="cd-field-label"><i class="fa-solid fa-user-shield"></i> Assigned To</div>
+                    <div class="cd-field-value">@(string.IsNullOrEmpty(Model.AssignedOfficerName) ? "Not yet assigned" : Model.AssignedOfficerName)</div>
+                </div>
+            </div>
+
+            <div class="cd-field-label"><i class="fa-solid fa-align-left"></i> Description</div>
+            <div class="cd-description-box">
+                <p>@Model.Description</p>
+            </div>
+
+            <div class="cd-field-label"><i class="fa-solid fa-camera"></i> Photo Evidence</div>
+            <div class="cd-image-box">
+                @if (!string.IsNullOrEmpty(Model.ImagePath))
+                {
+                    <a href="@Model.ImagePath" target="_blank" class="cd-image-frame">
+                        <img src="@Model.ImagePath" alt="Complaint photo evidence" />
+                    </a>
+                }
+                else
+                {
+                    <div class="cd-no-image">
+                        <i class="fa-solid fa-image"></i>
+                        <span>No photo attached to this complaint.</span>
+                    </div>
+                }
+            </div>
+
+            <hr class="cd-divider" />
+
+            @if (Model.Status == "Resolved" && !string.IsNullOrEmpty(Model.Remarks))
+            {
+                <div class="cd-remarks-box">
+                    <div class="cd-field-label"><i class="fa-solid fa-clipboard-check"></i> Officer Remarks</div>
+                    <p>@Model.Remarks</p>
+                </div>
+            }
+
+            <div class="cd-meta-row">
+                <div class="cd-meta-icon"><i class="fa-solid fa-calendar-days"></i></div>
+                <div>
+                    <div class="cd-field-label mb-1">Submitted On</div>
+                    <div class="cd-field-value">@Model.SubmittedAt.ToString("dd MMM yyyy, hh:mm tt")</div>
+                </div>
+            </div>
+
+            <div class="cd-actions">
+                <a href="/Home/Admin" class="btn-back-list"><i class="fa-solid fa-list me-1"></i> Back to List</a>
+            </div>
+        </div>
+    </div>
+</div>
